@@ -17,8 +17,13 @@ if (registerForm) {
         console.log("Password:", password.value);
         console.log("Confirm Password:", confirmPassword.value);
 
+        const fullNameValue = fullName.value;
+        const usernameValue = username.value;
+        const passwordValue = password.value;
+        const confirmPasswordValue = confirmPassword.value;
+
         if (
-            FullNameValue === "" ||
+            fullNameValue === "" ||
             usernameValue === "" ||
             passwordValue === "" ||
             confirmPasswordValue === ""
@@ -28,9 +33,34 @@ if (registerForm) {
 
             return;
         }
+               if (passwordValue !== confirmPasswordValue) {
 
-        alert("Everything looks good!");
+                    alert("incorrect passwords");
 
+                  return;
+
+            }
+
+
+
+                if (passwordValue.length < 8) {
+
+
+                    alert("Password must be at least 8 characters long.");
+
+                    return;
+                }
+
+                if (usernameValue.includes(" ")) {
+
+                       alert("Username cannot contain spaces.");
+
+                             return;
+
+                }
+
+                  alert("Registration Successful!");
+    
     });
 
 }
